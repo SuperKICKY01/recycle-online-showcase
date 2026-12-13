@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recycle Online — ระบบร้านรับซื้อของเก่า · ตัวจำลองที่กดใช้ได้จริง</title>
+<meta name="description" content="Recycle Online: ระบบจัดการร้านรับซื้อของเก่าแบบหลายร้าน (SaaS) — เว็บแอปมือถือหน้าลานชั่ง โปรแกรม Windows หลังร้าน และเว็บผู้ให้บริการ ลองใช้ได้ทุกปุ่มในเบราว์เซอร์">
+<meta name="theme-color" content="#17191D">
+<meta property="og:title" content="Recycle Online — ระบบร้านรับซื้อของเก่า">
+<meta property="og:description" content="ตัวจำลองที่กดใช้ได้จริงของทั้ง 3 โปรแกรม พร้อมเบื้องหลังการออกแบบระบบที่บันทึกเงินจริง">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B8592A'/%3E%3Cpath d='M9 24h14M16 8v16M11 11h10M11 11l-3 6a3 3 0 0 0 6 0zM21 11l-3 6a3 3 0 0 0 6 0z' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.3.1/thai-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.3.1/thai-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.3.1/thai-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.3.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5.3.1/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.7/latin-400.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#try">ข้ามไปที่ตัวจำลอง</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#try"><span class="mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20h14M12 4v16M7 7h10M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span><b>Recycle Online</b><small>ผลงาน · ก.ค.–ธ.ค. 2569</small></span></a>
+    <nav class="topnav" aria-label="ส่วนของหน้า"><a href="#try">ลองใช้</a><a href="#features">ฟีเจอร์ทั้งหมด</a><a href="#behind">เบื้องหลัง</a><a href="#me">บทบาทของผม</a></nav>
+    <span class="sp"></span>
+    <a class="btn pri" href="https://45-32-110-53.sslip.io" target="_blank" rel="noopener">เปิดระบบจริง <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="stage" id="try" aria-labelledby="h-try">
+  <div class="stage-in">
+    <div class="stage-head">
+      <div style="flex:1;min-width:300px">
+        <h1 id="h-try">ระบบร้านรับซื้อของเก่าแบบหลายร้าน <em>— กดลองได้ทุกปุ่ม</em></h1>
+        <p>มือถือหน้าลานชั่ง โปรแกรม Windows หลังร้าน และเว็บผู้ให้บริการ ใช้ข้อมูลชุดเดียวกันผ่านเซิร์ฟเวอร์ตัวเดียว บิลที่บันทึกบนมือถือจะขึ้นที่หลังร้านทันทีที่ส่งถึง ตัวจำลองนี้ทำงานในเบราว์เซอร์ของคุณ ใช้ข้อมูลสมมติทั้งหมด</p>
+      </div>
+      <div class="chips"><span class="chip c"><span class="dot"></span>งานจ้างจริง</span><span class="chip g"><span class="dot"></span>ระบบรันบนเซิร์ฟเวอร์จริงแล้ว · ข้อมูลทดลอง</span><span class="chip y"><span class="dot"></span>กำลังส่งมอบเวอร์ชันแรก</span></div>
+    </div>
+
+    <div class="scen" role="group" aria-label="จำลองสถานการณ์">
+      <span class="lbl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>เน็ตมือถือ</span>
+      <div class="seg"><button data-s="net" data-v="on" aria-pressed="true">ออนไลน์</button><button data-s="net" data-v="off" class="warn" aria-pressed="false">ออฟไลน์</button><button data-s="net" data-v="lost" class="bad" aria-pressed="false">คำตอบหาย</button></div>
+      <span class="lbl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg>เซิร์ฟเวอร์</span>
+      <div class="seg"><button data-s="srv" data-v="normal" aria-pressed="true">ปกติ</button><button data-s="srv" data-v="recovery" class="bad" aria-pressed="false">กู้ข้อมูลจากสำรอง</button></div>
+      <span class="sp"></span>
+      <button class="btn sm ghost" data-s="reset">เริ่มใหม่จากข้อมูลตัวอย่าง</button>
+    </div>
+
+    <div class="seg devswitch" role="group" aria-label="เลือกโปรแกรม"><button data-s="show" data-v="phone" aria-pressed="true">มือถือ</button><button data-s="show" data-v="desk" aria-pressed="false">หลังร้าน</button><button data-s="show" data-v="prov" aria-pressed="false">ผู้ให้บริการ</button></div>
+    <div class="devices" data-show="phone">
+      <div class="pane-phone">
+        <div class="phone"><div class="ph" id="ph" aria-label="ตัวจำลองเว็บแอปมือถือ"></div></div>
+        <div class="caption">เว็บแอปมือถือ · พนักงานหน้าลานชั่ง · เปิดใน Safari หรือ Chrome</div>
+      </div>
+      <div class="pane-right">
+        <div class="pane-tabs" role="group" aria-label="เลือกหน้าจอด้านขวา"><button data-s="pane" data-v="desk" aria-pressed="true">โปรแกรมหลังร้าน (Windows)</button><button data-s="pane" data-v="prov" aria-pressed="false">เว็บผู้ให้บริการ</button></div>
+        <div class="win" id="desk" aria-label="ตัวจำลองโปรแกรมหลังร้าน"></div>
+        <div class="win" id="prov" aria-label="ตัวจำลองเว็บผู้ให้บริการ" hidden></div>
+        <div class="caption">ทุกหน้าจอใช้ข้อมูลชุดเดียวกัน · กด <span class="mono">Ctrl K</span> ในโปรแกรมหลังร้านเพื่อค้นหา</div>
+      </div>
+    </div>
+
+    <div class="below">
+      <div class="tours" id="tours" aria-live="polite"></div>
+      <div class="logbox"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg>บันทึกของเซิร์ฟเวอร์ (จำลอง)</h2><div class="log" id="log" role="log" aria-live="polite"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="h-features">
+  <div class="kicker">ฟีเจอร์ทั้งหมด ณ เวอร์ชันแรก</div>
+  <h2 id="h-features">ทุกอย่างที่ระบบทำได้ตอนนี้ กดลองได้จากตรงนี้</h2>
+  <p class="lead">ทุกบรรทัดมาจากหน้าจอจริงของระบบ ปุ่ม “ลอง” จะพาไปที่หน้าจอนั้นในตัวจำลองด้านบน</p>
+  <div class="fmap">
+    <div class="fcol">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>เว็บแอปมือถือ</h3><p class="who">พนักงานหน้าลานชั่ง · ไม่ต้องติดตั้ง เพิ่มลงหน้าจอโฮมได้</p>
+      <div class="fgroup"><h4>ชั่งรับซื้อ</h4>
+        <div class="fi"><span class="grow"><b>บิลรับซื้อหลายรายการ</b><span>น้ำหนักรวม − ภาชนะ − สิ่งเจือปน = สุทธิ × ราคาตามเกรดของผู้ขาย</span></span><button class="try" data-go="phone:weigh">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>หักสิ่งเจือปนเป็นกก. หรือ %</b><span>ต้องใส่เหตุผลทุกครั้งที่หัก</span></span><button class="try" data-go="phone:weigh">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>คิดตามน้ำหนัก ตามชิ้น หรือราคาเหมา</b><span>เช่น แบตเตอรี่คิดเป็นลูก</span></span><button class="try" data-go="phone:weigh">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>สแกนบัตร QR ผู้ขาย</b><span>บัตรที่ร้านยกเลิกแล้วสแกนไม่ได้</span></span><button class="try" data-go="phone:scan">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ค้นหาผู้ขาย</b><span>ชื่อ รหัส เบอร์ ทะเบียนรถ หรือเลขบัตร 4 ตัวท้าย</span></span><button class="try" data-go="phone:sellers">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>เพิ่มผู้ขาย + ความยินยอม PDPA</b><span>ถ่ายรูปผู้ขายและบัตรได้เมื่อยินยอมแล้วเท่านั้น</span></span><button class="try" data-go="phone:addSeller">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>เน็ตหลุดก็ทำงานต่อ</h4>
+        <div class="fi"><span class="grow"><b>บันทึกลงเครื่องก่อนเสมอ</b><span>รอส่ง / ส่งแล้ว / ส่งไม่สำเร็จ · “ยังไม่มีเลขที่บิล” จนส่งถึง</span></span><button class="try" data-go="net:off phone:weigh">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>งานค้างในเครื่อง</b><span>ส่งเองตามลำดับเวลาที่ชั่ง ด้วยกุญแจเดิม</span></span><button class="try" data-go="phone:outbox">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ส่งซ้ำไม่เกิดบิลซ้ำ</b><span>คำตอบหายกลางทางก็ได้บิลเดิมกลับมา</span></span><button class="try" data-go="net:lost phone:weigh">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>งานประจำวัน</h4>
+        <div class="fi"><span class="grow"><b>ขายสินค้า</b><span>เติมราคาขายให้ ตัดสต็อกเมื่อส่งถึง</span></span><button class="try" data-go="phone:sell">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ยอดวันนี้</b><span>วันนี้ / 7 วัน / 30 วัน · ต้องมีสิทธิ์ดูยอดเงิน</span></span><button class="try" data-go="phone:dashboard">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>เคาน์เตอร์จ่ายเงิน</b><span>บิลค้างจ่าย → เงินสดหรือโอน</span></span><button class="try" data-go="phone:counter">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>รายจ่าย-รายรับอื่น</b><span>บันทึกวันนี้หรือเมื่อวาน ดูประวัติ</span></span><button class="try" data-go="phone:entries">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>สินค้าคงเหลือและราคารับซื้อ</b><span>แก้ราคาได้ถ้าตำแหน่งมีสิทธิ์</span></span><button class="try" data-go="phone:prices">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>เครื่องและบัญชี</h4>
+        <div class="fi"><span class="grow"><b>ตั้งค่าเครื่องด้วยรหัสร้าน + เข้าสู่ระบบ</b><span>ล็อกชั่วคราวเมื่อใส่รหัสผ่านผิดหลายครั้ง</span></span><button class="try" data-go="phone:login">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ซ่อนยอดเงินบนหน้าจอ</b><span>ตอนลูกค้ายืนดูอยู่ใกล้ ๆ</span></span><button class="try" data-go="phone:home">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ธีมสว่าง / มืด / ตามระบบ</b><span>ชุดสีเดียวกับโปรแกรม Windows</span></span><button class="try" data-go="phone:settings">ลอง</button></div>
+      </div>
+    </div>
+
+    <div class="fcol">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>โปรแกรม Windows หลังร้าน</h3><p class="who">เจ้าของร้านและแอดมิน · อัปเดตตัวเองอัตโนมัติ</p>
+      <div class="fgroup"><h4>บิลรับซื้อ</h4>
+        <div class="fi"><span class="grow"><b>ภาพรวมวันนี้</b><span>รับซื้อ ขาย บิลค้างจ่าย เงินสดในลิ้นชักตามระบบ</span></span><button class="try" data-go="desk:home">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>บิลใหม่แบบตาราง</b><span>F8 บันทึก · F9 บันทึกและพิมพ์สลิป</span></span><button class="try" data-go="desk:bills/new">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>จ่ายเงินบิล</b><span>เงินสดออกจากลิ้นชักของกะ · โอนพร้อมเลขอ้างอิง</span></span><button class="try" data-go="desk:unpaid">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ยกเลิกบิลพร้อมเหตุผล</b><span>ไม่ลบ · เลขที่ไม่ถูกใช้ซ้ำ · ปรับสต็อกคืน</span></span><button class="try" data-go="desk:bill">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>สลิป thermal 58/80 มม.</b><span>ใบรับซื้อพร้อมชื่อร้าน ที่อยู่ เบอร์โทร</span></span><button class="try" data-go="desk:bill">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>ขาย สต็อก และเงิน</h4>
+        <div class="fi"><span class="grow"><b>ขายใหม่ พร้อมต้นทุนและกำไรขั้นต้น</b><span>ต้นทุนเฉลี่ยของสต็อกที่มี</span></span><button class="try" data-go="desk:sales/new">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>รับเงินและจัดสรรเข้าบิลค้าง</b><span>ยอดจัดสรรห้ามเกินยอดค้างของแต่ละบิล</span></span><button class="try" data-go="desk:sales/recv">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ปรับยอดสต็อกพร้อมเหตุผล</b><span>ไม่แก้รายการเดิม · ดูความเคลื่อนไหวย้อนหลัง</span></span><button class="try" data-go="desk:stockItem">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>รายจ่าย-รายรับอื่น และประเภท</b><span>ยกเลิกพร้อมเหตุผล · ปิดใช้งานประเภทแทนการลบ</span></span><button class="try" data-go="desk:entries/list">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>ข้อมูลหลัก</h4>
+        <div class="fi"><span class="grow"><b>สินค้าและราคารับซื้อตามเกรด</b><span>ผู้ขาย ผู้ซื้อ เกรด หมวดหมู่ (มีสี) หน่วยนับ</span></span><button class="try" data-go="desk:master/products">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>แฟ้มผู้ขาย</b><span>รูปถ่าย · บัตร QR (ออกใหม่/ยกเลิก) · ความยินยอม PDPA · เลขบัตรปิดไว้</span></span><button class="try" data-go="desk:sellerFiles">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>นำเข้าจาก Excel</b><span>ตรวจทุกแถวก่อน · บันทึกทั้งไฟล์หรือไม่บันทึกเลย</span></span><button class="try" data-go="desk:import">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ค้นหาด่วน Ctrl K</b><span>ผู้ขายหรือสินค้า จากหน้าไหนก็ได้</span></span><button class="try" data-go="desk:palette">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>ร้าน พนักงาน และรายงาน</h4>
+        <div class="fi"><span class="grow"><b>สิทธิ์ตามตำแหน่ง</b><span>ติ๊กครั้งเดียว มีผลกับมือถือของทุกคนในตำแหน่ง</span></span><button class="try" data-go="desk:people/roles">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>บัญชีพนักงาน + บัตรเข้าใช้งานพร้อม PIN</b><span>ปิดใช้งานแทนการลบ · ตั้งรหัสผ่านใหม่ให้ได้</span></span><button class="try" data-go="desk:staffCard">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>รายงาน 6 ชุด</b><span>สรุปรับซื้อจัดกลุ่ม 5 แบบ · Excel แยกชีตตามหมวด · พิมพ์/PDF</span></span><button class="try" data-go="desk:reports/sum">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>สรุปการเงินประจำวัน</b><span>เงินเข้าหักเงินออก กับ ผลจากรายการที่บันทึก</span></span><button class="try" data-go="desk:reports/money">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>ตั้งค่าเครื่องพิมพ์</b><span>LAN หรือ USB ที่แชร์ · หน้าทดสอบเลือกรหัสภาษาไทย</span></span><button class="try" data-go="desk:printer">ลอง</button></div>
+      </div>
+    </div>
+
+    <div class="fcol">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></svg>เว็บผู้ให้บริการ</h3><p class="who">เจ้าของระบบที่ขายแบบรายเดือนให้หลายร้าน</p>
+      <div class="fgroup"><h4>ดูแลร้าน</h4>
+        <div class="fi"><span class="grow"><b>เข้าระบบแยกจากฝั่งร้าน</b><span>กุญแจของผู้ให้บริการใช้กับข้อมูลร้านไม่ได้</span></span><button class="try" data-go="prov:login">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>รายชื่อร้าน ระงับ/เปิดใช้งาน</b><span>ต้องใส่เหตุผล · ร้านที่ถูกระงับเห็นผลทันทีที่หลังร้าน</span></span><button class="try" data-go="prov:shops">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>เก็บค่าบริการ</h4>
+        <div class="fi"><span class="grow"><b>ใบแจ้งหนี้รายเดือน + QR พร้อมเพย์</b><span>ระบบออกเลขที่ให้ · กำหนดวันครบกำหนด</span></span><button class="try" data-go="prov:invoices">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>บันทึกชำระหรือยกเลิก</b><span>พร้อมหลักฐานหรือเหตุผล</span></span><button class="try" data-go="prov:invoices">ลอง</button></div>
+      </div>
+      <h3 style="margin-top:22px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>เซิร์ฟเวอร์ (มองไม่เห็นบนจอ)</h3><p class="who">ส่วนที่ทำให้ตัวเลขเชื่อถือได้</p>
+      <div class="fgroup"><h4>ความถูกต้องของเงิน</h4>
+        <div class="fi"><span class="grow"><b>เลขที่เอกสารออกที่เซิร์ฟเวอร์ที่เดียว</b><span>ไม่ซ้ำ ไม่ย้อน แม้มีหลายเครื่องส่งพร้อมกัน</span></span></div>
+        <div class="fi"><span class="grow"><b>กุญแจกันซ้ำ</b><span>กุญแจเดิม = บิลเดิม · เนื้อหาไม่ตรงกับครั้งแรก = ปฏิเสธ</span></span><button class="try" data-go="net:lost phone:weigh">ลอง</button></div>
+        <div class="fi"><span class="grow"><b>โหมดกู้คืนหลังกู้ข้อมูลจากสำรอง</b><span>ไม่รับบันทึกจนตัวนับข้ามเลขที่อาจพิมพ์ไปแล้ว</span></span><button class="try" data-go="srv:recovery desk:home">ลอง</button></div>
+      </div>
+      <div class="fgroup"><h4>ความปลอดภัยและการดูแล</h4>
+        <div class="fi"><span class="grow"><b>แยกข้อมูลแต่ละร้านที่ฐานข้อมูล</b><span>PostgreSQL Row-Level Security ไม่ได้พึ่งให้โปรแกรมเมอร์จำ</span></span></div>
+        <div class="fi"><span class="grow"><b>แอปเวอร์ชันเก่าดูได้ แต่บันทึกไม่ได้</b><span>บังคับเวอร์ชันขั้นต่ำเฉพาะการเขียน</span></span></div>
+        <div class="fi"><span class="grow"><b>ตรวจนาฬิกาเซิร์ฟเวอร์</b><span>เวลาเพี้ยนแล้วไม่ยอมลงวันที่ผิด</span></span></div>
+        <div class="fi"><span class="grow"><b>สำรองข้อมูลอัตโนมัติ + ซ้อมกู้</b><span>ส่งไป Cloudflare R2 · HTTPS ทุกการเชื่อมต่อ</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:46px">ตรงกับข้อกำหนดของผู้ว่าจ้างแค่ไหน</h2>
+  <p class="lead">ทุกข้อในเอกสารข้อกำหนด (SRS) ตรวจจากหน้าจอจริง ข้อที่ทำต่างไปเขียนเหตุผลไว้ ข้อที่ยังไม่ครบบอกตรง ๆ</p>
+  <div class="tw" style="border-radius:14px">
+  <table class="srs"><thead><tr><th>ข้อ</th><th>ข้อกำหนด</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody>
+    <tr><td>1.1–1.2</td><td>หน่วยซื้อขาย · กลุ่มสินค้า</td><td class="s"><span class="tag ok">ทำแล้ว</span></td><td>หมวดหมู่มีสีเพิ่มจากข้อกำหนด</td></tr>
+    <tr><td>1.3</td><td>สินค้า: ราคารับซื้อหลายเกรด · ราคาขาย · สต็อกคำนวณเอง</td><td class="s"><span class="tag todo">เกือบครบ</span></td><td>หน้าตั้ง “ราคาขาย@” กำลังทำ — ระบบเก็บค่าไว้และเติมให้ตอนขายแล้ว</td></tr>
+    <tr><td>1.4–1.5</td><td>พนักงาน · ผู้ซื้อ</td><td class="s"><span class="tag ok">ทำแล้ว</span></td><td>ที่อยู่และเบอร์ของพนักงานเห็นเฉพาะบัญชีที่มีสิทธิ์</td></tr>
+    <tr><td>1.6</td><td>ผู้ขาย: เกรด เลขบัตร ทะเบียนรถ · รูปถ่าย · QR ประจำตัว</td><td class="s"><span class="tag ok">ทำแล้ว</span></td><td>ถ่ายรูปได้เมื่อผู้ขายให้ความยินยอมตาม PDPA แล้ว</td></tr>
+    <tr><td>1.7–1.9</td><td>ประเภทค่าใช้จ่าย/รายได้อื่น · ข้อมูลร้านบนหัวสลิปและรายงาน</td><td class="s"><span class="tag ok">ทำแล้ว</span></td><td>ชื่อร้านเปลี่ยนผ่านผู้ให้บริการ เพราะพิมพ์อยู่บนสลิปทุกใบ</td></tr>
+    <tr><td>2.1</td><td>ซื้อประจำวัน (คอมพิวเตอร์ + มือถือ)</td><td class="s"><span class="tag ok">ทำแล้ว</span> <span class="tag diff">ต่างโดยตั้งใจ</span></td><td>พนักงานพิมพ์น้ำหนักเอง (ยังไม่ต่อเครื่องชั่ง) · “ลบบิล” ใช้ยกเลิกพร้อมเหตุผลแทน</td></tr>
+    <tr><td>2.2–2.3</td><td>ขายประจำวันพร้อมตัดสต็อก · รายรับ-รายจ่ายอื่น</td><td class="s"><span class="tag ok">ทำแล้ว</span></td><td>มือถือบันทึกย้อนหลังได้ไม่เกินเมื่อวาน</td></tr>
+    <tr><td>3.1–3.2</td><td>พิมพ์ข้อมูลพื้นฐาน · รายงานซื้อขาย · Excel แยกชีตตามกลุ่มสินค้า</td><td class="s"><span class="tag ok">ทำแล้ว</span></td><td>จัดกลุ่มได้ 5 แบบ</td></tr>
+    <tr><td>3.3</td><td>รายงานการเงินประจำวัน · สินค้าคงเหลือ</td><td class="s"><span class="tag ok">ทำแล้ว</span> <span class="tag diff">ต่างโดยตั้งใจ</span></td><td>แสดงสองตัวเลขแทน “กำไรสุทธิ” ช่องเดียว เพราะระบบรู้เฉพาะรายการที่บันทึก</td></tr>
+    <tr><td>4.1</td><td>จัดการผู้ใช้ · Checkbox สิทธิ์</td><td class="s"><span class="tag ok">ทำแล้ว</span> <span class="tag diff">ต่างโดยตั้งใจ</span></td><td>ปิดใช้งานแทนการลบ · สิทธิ์ติ๊กที่ตำแหน่ง ไม่ใช่รายคน</td></tr>
+    <tr><td>4.2</td><td>เข้าระบบมือถือ · สแกนบัตรพนักงาน</td><td class="s"><span class="tag todo">บางส่วน</span></td><td>ชื่อผู้ใช้/รหัสผ่านใช้ได้ · บัตร + PIN พร้อมที่เซิร์ฟเวอร์และหลังร้าน · ตัวสแกนบนมือถือกำลังทำ</td></tr>
+    <tr><td>5.1–5.2</td><td>หน้าตา: โทนฟ้า-ขาว · หน้าต่างซ้อน (MDI)</td><td class="s"><span class="tag diff">ต่างโดยตั้งใจ</span></td><td>ใช้ชุดสีที่วัดความต่างของสีผ่านเกณฑ์ WCAG และแถบเมนูข้างแทน MDI — รอผู้ว่าจ้างตัดสิน</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="behind" aria-labelledby="h-behind">
+  <div class="kicker">เบื้องหลัง</div>
+  <h2 id="h-behind">ระบบนี้บันทึกเงินจริง ความถูกต้องจึงมาก่อนทุกอย่าง</h2>
+  <p class="lead">เลขด้านล่างเป็นผลจากการรันจริง ไม่ใช่ประมาณการ</p>
+  <div class="stats">
+    <div class="stat"><b>168</b><span>โปรแกรมพิสูจน์ (proof) ที่ต้องผ่านทุกตัวบน GitHub Actions ก่อนรวมโค้ด — รอบ 11 ธ.ค. 2569 แดง 0</span></div>
+    <div class="stat"><b>315</b><span>กรณีโจมตีข้ามร้านผ่าน HTTP จริงใน 41 endpoint — ข้อมูลรั่ว 0 (รอบ 23 ต.ค. 2569)</span></div>
+    <div class="stat"><b>42</b><span>ขั้นการเปลี่ยนโครงสร้างฐานข้อมูล (migration) ที่ย้อนดูได้ทุกขั้น</span></div>
+    <div class="stat"><b>4</b><span>โปรแกรมที่คุยผ่าน API เดียวกัน: เซิร์ฟเวอร์ มือถือ Windows และผู้ให้บริการ</span></div>
+  </div>
+
+  <h2>สถาปัตยกรรม</h2>
+  <div class="arch">
+    <div class="node"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>เว็บแอปมือถือ</b><p>Expo / React Native ส่งเป็นเว็บแอป · SQLite ในเบราว์เซอร์ (OPFS) · service worker เปิดตอนออฟไลน์ได้</p></div>
+    <div class="node"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>โปรแกรม Windows</b><p>Electron + React + TypeScript · พิมพ์สลิป ESC/POS · อัปเดตตัวเอง</p></div>
+    <div class="node"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></svg>เว็บผู้ให้บริการ</b><p>Vite + React + TypeScript · ใช้ชิ้นส่วนหน้าจอชุดเดียวกับโปรแกรม Windows</p></div>
+    <div class="node core"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg>เซิร์ฟเวอร์ — แหล่งความจริงเดียว</b><p>FastAPI + PostgreSQL บน VPS สิงคโปร์ · Docker Compose + Caddy (HTTPS) · สำรองข้อมูลอัตโนมัติไป Cloudflare R2 · กฎธุรกิจทุกข้ออยู่ที่นี่ ไม่มีโปรแกรมฝั่งลูกค้าตัวไหนต่อฐานข้อมูลตรงหรือตัดสินกฎเอง</p></div>
+  </div>
+
+  <h2>กฎ 8 ข้อที่ห้ามละเมิด</h2>
+  <div class="rules">
+    <div class="rule"><b>เงินและน้ำหนักไม่ใช้ float</b><span>NUMERIC ในฐานข้อมูล ส่งผ่าน API เป็นข้อความทศนิยม — ตัวจำลองนี้ก็คิดเป็นจำนวนเต็มสตางค์/กรัม</span></div>
+    <div class="rule"><b>ทุกร้านแยกข้อมูลกันเด็ดขาด</b><span>ฐานข้อมูลบังคับเอง ไม่ตั้งร้าน = เห็นศูนย์แถว</span></div>
+    <div class="rule"><b>เลขบิลสร้างที่เครื่อง เลขที่เอกสารออกที่เซิร์ฟเวอร์</b><span>ออฟไลน์ก็เปิดบิลได้ หน้าจอบอกชัดว่ายังไม่มีเลขที่</span></div>
+    <div class="rule"><b>ส่งซ้ำไม่เกิดบิลซ้ำ</b><span>ทุกบิลมีกุญแจกันซ้ำ</span></div>
+    <div class="rule"><b>ไม่ลบรายการเงิน</b><span>ผิดต้องยกเลิกพร้อมเหตุผล ประวัติอยู่ครบ</span></div>
+    <div class="rule"><b>เก็บตัวเลขที่ใช้คิดเงินทั้งหมด</b><span>รวม/ภาชนะ/สุทธิ ราคาที่ใช้/ราคาตั้ง · ไม่คำนวณบิลเก่าใหม่</span></div>
+    <div class="rule"><b>เวลาเก็บสองค่า</b><span>เวลาตามเครื่อง และเวลาที่เซิร์ฟเวอร์รับ</span></div>
+    <div class="rule"><b>มือถือบันทึกในเครื่องก่อนเสมอ</b><span>ความล้มเหลวต้องมองเห็น ไม่เงียบหาย</span></div>
+  </div>
+
+  <h2>โจทย์ยากและวิธีแก้</h2>
+  <div class="probs">
+    <div class="prob"><h3>จ่ายเงินพร้อมกันสองเครื่องจนเกินยอดบิล</h3><p>วัดจริงแล้วพบว่า ถ้าเอาการล็อกแถวบิลออก การจ่าย 60 บาทสองรายการพร้อมกันกับบิล 100 บาทผ่านทั้งคู่ 4 ใน 5 รอบ · <b>จึงตรวจสองชั้น</b> ล็อกแถวบิลแล้วตรวจยอด และ trigger ในฐานข้อมูลตรวจซ้ำ</p></div>
+    <div class="prob"><h3>คำตอบจากเซิร์ฟเวอร์หายกลางทาง</h3><p>เซิร์ฟเวอร์บันทึกแล้วแต่มือถือไม่รู้ ถ้าสร้างกุญแจใหม่ตอนลองซ้ำจะได้บิลซ้ำ · <b>กุญแจสร้างครั้งเดียวตอนกดบันทึก</b> ทุกการลองซ้ำใช้กุญแจเดิมและได้บิลเดิมกลับมา</p><button class="try" data-go="net:lost phone:weigh" style="border:1px solid var(--borderS);background:#fff;border-radius:8px;padding:5px 10px;font-weight:600;color:var(--primaryInk);margin-top:10px">ลองดู</button></div>
+    <div class="prob"><h3>กู้ข้อมูลจากสำรองแล้ว เลขบิลอาจซ้ำกับใบที่พิมพ์ไปแล้ว</h3><p>ไฟล์สำรองจดเลขสูงสุดไว้ · <b>หลังกู้ เซิร์ฟเวอร์ไม่รับบันทึก</b> จนตัวนับขยับข้ามช่วงเสี่ยง ยอมให้เลขข้ามได้ แต่ห้ามออกเลขที่พิมพ์ไปแล้วซ้ำ</p><button class="try" data-go="srv:recovery desk:home" style="border:1px solid var(--borderS);background:#fff;border-radius:8px;padding:5px 10px;font-weight:600;color:var(--primaryInk);margin-top:10px">ลองดู</button></div>
+    <div class="prob"><h3>ลูกค้าขอเปลี่ยนจากแอปติดตั้ง เป็นเว็บแอปกลางทาง</h3><p>ต้องใช้บน iPhone ได้และยังทำงานตอนเน็ตหลุด · <b>ย้ายฐานข้อมูลในเครื่องไปเป็น SQLite บน OPFS</b> เปิดออฟไลน์ด้วย service worker และให้เพิ่มลงหน้าจอโฮม เพราะ Safari อาจลบข้อมูลเว็บที่ไม่ได้เปิดนาน</p></div>
+    <div class="prob"><h3>ชุดทดสอบที่ไม่เคยแดง อาจไม่ได้ตรวจอะไรเลย</h3><p>ก่อนเชื่อชุดทดสอบใหม่ <b>จงใจทำโค้ดให้ผิดแล้วต้องเห็นมันแดง</b> ด้วยเหตุผลที่ถูก ถ้ายังเขียวอยู่ ต้องแก้ชุดทดสอบก่อน</p></div>
+    <div class="prob"><h3>ให้ AI สองตัวเขียนโค้ดพร้อมกันโดยไม่ทับกัน</h3><p>แบ่งงานชัด (เซิร์ฟเวอร์ / โปรแกรมฝั่งร้าน) แต่ละสายทำในสำเนาโค้ดของตัวเอง · <b>รวมเข้าตัวหลักได้เฉพาะ commit ที่ CI ทดสอบผ่านจริง</b></p></div>
+  </div>
+
+  <h2 id="me">บทบาทของผม และการใช้ AI</h2>
+  <div class="roles">
+    <div class="card"><b>ส่วนที่ผมรับผิดชอบ</b><ul>
+      <li>คุยกับผู้ว่าจ้าง แปลงความต้องการเป็นข้อกำหนด และตั้งกฎ 8 ข้อ</li>
+      <li>วางลำดับงาน แบ่งงานให้ AI สองสายทำขนานกันโดยไม่ชนกัน</li>
+      <li>ตั้งด่านตรวจ: รวมโค้ดได้เฉพาะเมื่อชุดทดสอบทั้งหมดบน GitHub Actions ผ่าน</li>
+      <li>ทดสอบบนหน้าจอจริง ตรวจรับงาน และตัดสินใจเรื่องเซิร์ฟเวอร์ การสำรองข้อมูล และค่าใช้จ่าย</li></ul></div>
+    <div class="card"><b>ส่วนที่ AI ช่วย</b><ul>
+      <li>เขียนโค้ดส่วนใหญ่และโปรแกรมทดสอบ (Claude Code)</li>
+      <li>AI อีกตัวเป็นที่ปรึกษา ช่วยวางแผนและเขียนคำสั่งงาน</li>
+      <li>AI อีก session ทำหน้าที่ red team อ่านเฉพาะโค้ดที่เปลี่ยน แล้วหาทางทำให้พัง ก่อนรวมงานที่แตะเรื่องเงิน</li></ul></div>
+  </div>
+
+  <h2>ลำดับเวลา</h2>
+  <div class="tl">
+    <div><b>ก.ค.–ส.ค. 2569</b><span>เก็บความต้องการ ตั้งกฎ 8 ข้อ ทำเซิร์ฟเวอร์และระบบแยกข้อมูลแต่ละร้าน</span></div>
+    <div><b>ก.ย.–ต.ค. 2569</b><span>มือถือแบบออฟไลน์ก่อน ระบบกันบิลซ้ำ ชุดทดสอบโจมตีข้ามร้าน</span></div>
+    <div><b>พ.ย. 2569</b><span>โปรแกรม Windows หลังร้าน เว็บผู้ให้บริการ และด่านตรวจบน GitHub Actions</span></div>
+    <div><b>ธ.ค. 2569</b><span>เปลี่ยนมือถือเป็นเว็บแอปตามคำขอ ขึ้นเซิร์ฟเวอร์จริงพร้อมสำรองข้อมูล เตรียมส่งมอบ</span></div>
+  </div>
+
+  <h2>ที่ยังทำอยู่ก่อนส่งมอบ</h2>
+  <div class="todo-list">
+    <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>หน้าสแกนบัตรพนักงานบนมือถือ (บัตร + PIN) — เซิร์ฟเวอร์และหลังร้านพร้อมแล้ว</div>
+    <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>หน้าตั้งราคาขายของสินค้าที่โปรแกรมหลังร้าน</div>
+    <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>ยกเลิกบิลที่จ่ายเงินไปแล้ว: ถามว่าเงินคืนลิ้นชักหรือยัง และแสดงแยกบรรทัดในสรุปเงิน</div>
+    <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>บันทึกทุกการส่งออก Excel ว่าใครส่งออกอะไร</div>
+    <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>ทดสอบบน iPhone และเครื่องพิมพ์ของร้านจริง · โดเมนจริงและบัญชีทดลองสำหรับผู้ตรวจผลงาน</div>
+    <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>เชื่อมเครื่องชั่งอัตโนมัติ — หลังเวอร์ชันแรก ต้องทำกับรุ่นจริงที่ร้านใช้</div>
+  </div>
+</section>
+</main>
+
+<footer><span>Recycle Online · ผลงานปี 2569</span><span>ตัวจำลองทำงานในเบราว์เซอร์ของคุณทั้งหมด ข้อมูลทุกอย่างเป็นข้อมูลสมมติ ไม่มีชื่อ ร้าน หรือบัญชีพร้อมเพย์ของจริง</span><span class="sp"></span><a href="https://github.com/SuperKICKY01/recycle-online-showcase" target="_blank" rel="noopener">GitHub</a><a href="https://45-32-110-53.sslip.io" target="_blank" rel="noopener">ระบบจริง</a></footer>
+<div id="printArea"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/core.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/desk.js"></script>
+<script src="js/prov.js"></script>
+<script src="js/stage.js"></script>
+</body>
+</html>
